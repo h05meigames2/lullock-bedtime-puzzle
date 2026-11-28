@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lullock — the bedtime puzzle that dims you to sleep</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Start screen -->
+  <section id="start-screen" class="screen">
+    <div class="start-inner">
+      <div class="start-moon" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="96" height="96">
+          <circle cx="60" cy="60" r="42" fill="#f4e8c1"/>
+          <circle cx="48" cy="50" r="7" fill="#e3d3a4"/>
+          <circle cx="70" cy="68" r="5" fill="#e3d3a4"/>
+          <circle cx="62" cy="44" r="3.5" fill="#e3d3a4"/>
+        </svg>
+      </div>
+      <h1>Lullock</h1>
+      <p class="tagline">the bedtime puzzle that dims you to sleep</p>
+      <p class="howto">Slowly turn the three lantern rings until the night scene
+        lines up. Then let the light fade, the sound soften,
+        and breathe with the circle. No score. No timer. No rush.</p>
+      <button id="start-btn" class="big-btn" type="button">Begin</button>
+      <p class="hint-line">Drag a ring to turn it &middot; arrow keys nudge the selected ring &middot; keys 1&ndash;3 pick a ring</p>
+    </div>
+  </section>
+
+  <!-- Puzzle screen -->
+  <section id="game-screen" class="screen hidden">
+    <header class="topbar">
+      <span class="brand">Lullock</span>
+      <span id="phase-label" class="phase-label" aria-live="polite">Turn the rings slowly&hellip;</span>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute or unmute sound" aria-pressed="false">&#9834;</button>
+    </header>
+
+    <div id="stage">
+      <svg id="scene" viewBox="0 0 600 600" role="application" tabindex="0"
+           aria-label="Night puzzle: three rotating rings. Drag a ring to turn it, or use the arrow keys.">
+        <defs>
+          <clipPath id="clip-outer"><path d="M300,300 m-288,0 a288,288 0 1,1 576,0 a288,288 0 1,1 -576,0 M300,300 m-196,0 a196,196 0 1,1 392,0 a196,196 0 1,1 -392,0" fill-rule="evenodd"/></clipPath>
+          <clipPath id="clip-mid"><path d="M300,300 m-196,0 a196,196 0 1,1 392,0 a196,196 0 1,1 -392,0 M300,300 m-112,0 a112,112 0 1,1 224,0 a112,112 0 1,1 -224,0" fill-rule="evenodd"/></clipPath>
+          <clipPath id="clip-inner"><circle cx="300" cy="300" r="112"/></clipPath>
+          <radialGradient id="sky-glow" cx="50%" cy="38%" r="65%">
+            <stop offset="0%" stop-color="#2b3a67"/>
+            <stop offset="70%" stop-color="#1a2340"/>
+            <stop offset="100%" stop-color="#101736"/>
+          </radialGradient>
+          <radialGradient id="moon-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f7ecc8" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#f7ecc8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- base disc -->
+        <circle cx="300" cy="300" r="292" fill="url(#sky-glow)"/>
+
+        <!-- OUTER RING: sky, moon, stars -->
+        <g id="ring-outer" class="ring" data-ring="0" clip-path="url(#clip-outer)">
+          <circle cx="300" cy="300" r="70" fill="url(#moon-glow)"/>
+          <circle cx="300" cy="118" r="34" fill="#f4e8c1"/>
+          <circle cx="290" cy="110" r="6" fill="#e3d3a4"/>
+          <circle cx="310" cy="126" r="4.5" fill="#e3d3a4"/>
+          <circle cx="306" cy="104" r="3" fill="#e3d3a4"/>
+          <g fill="#e8ecff">
+            <circle cx="120" cy="150" r="2.4"/><circle cx="180" cy="90" r="1.8"/>
+            <circle cx="420" cy="80" r="2.2"/><circle cx="480" cy="140" r="1.8"/>
+            <circle cx="90" cy="260" r="1.6"/><circle cx="510" cy="240" r="2"/>
+            <circle cx="210" cy="60" r="1.5"/><circle cx="380" cy="200" r="1.7"/>
+            <circle cx="60" cy="180" r="1.5"/><circle cx="540" cy="180" r="1.6"/>
+            <circle cx="150" cy="220" r="1.4"/><circle cx="450" cy="90" r="1.5"/>
+          </g>
+          <path d="M300,266 l6,14 14,6 -14,6 -6,14 -6,-14 -14,-6 14,-6 z" fill="#f7ecc8" opacity="0.85"/>
+          <path d="M470,300 l4,10 10,4 -10,4 -4,10 -4,-10 -10,-4 10,-4 z" fill="#f7ecc8" opacity="0.7"/>
+          <path d="M130,300 l4,10 10,4 -10,4 -4,10 -4,-10 -10,-4 10,-4 z" fill="#f7ecc8" opacity="0.7"/>
+        </g>
+
+        <!-- MIDDLE RING: hills, pines, lanterns -->
+        <g id="ring-mid" class="ring" data-ring="1" clip-path="url(#clip-mid)">
+          <path d="M104,300 a196,196 0 0,1 392,0 L496,340 Q400,268 300,300 Q200,268 104,340 Z" fill="#22304f"/>
+          <path d="M104,340 Q200,290 300,330 Q400,290 496,340 L496,420 L104,420 Z" fill="#1b2947" opacity="0.9"/>
+          <g fill="#16223c">
+            <path d="M150,330 l14,-44 14,44 z"/><path d="M158,300 l10,-30 10,30 z"/>
+            <path d="M430,330 l14,-44 14,44 z"/><path d="M438,300 l10,-30 10,30 z"/>
+            <path d="M200,345 l12,-36 12,36 z"/><path d="M396,345 l12,-36 12,36 z"/>
+          </g>
+          <g>
+            <circle cx="300" cy="212" r="5" fill="#ffd98a"/>
+            <circle cx="300" cy="212" r="11" fill="#ffd98a" opacity="0.25"/>
+            <circle cx="196" cy="252" r="4" fill="#ffd98a"/>
+            <circle cx="196" cy="252" r="9" fill="#ffd98a" opacity="0.25"/>
+            <circle cx="404" cy="252" r="4" fill="#ffd98a"/>
+            <circle cx="404" cy="252" r="9" fill="#ffd98a" opacity="0.25"/>
+          </g>
+          <path d="M196,256 L196,296 M404,256 L404,296 M300,217 L300,262" stroke="#0f1830" stroke-width="2.5"/>
+        </g>
+
+        <!-- INNER RING: sleeping fox on the ground -->
+        <g id="ring-inner" class="ring" data-ring="2" clip-path="url(#clip-inner)">
+          <circle cx="300" cy="300" r="112" fill="#27355c"/>
+          <ellipse cx="300" cy="372" rx="100" ry="34" fill="#1c2a4a"/>
+          <!-- sleeping fox, curled up, facing the moon -->
+          <g fill="#c98a4b">
+            <ellipse cx="300" cy="352" rx="52" ry="24"/>
+            <circle cx="330" cy="330" r="20"/>
+            <path d="M316,314 l6,-14 8,12 z"/>
+            <path d="M340,313 l2,-15 9,11 z"/>
+            <path d="M352,338 q22,4 18,20 q-4,12 -24,10 q10,-14 -4,-22 z"/>
+            <ellipse cx="262" cy="362" rx="26" ry="10" transform="rotate(-18 262 362)"/>
+          </g>
+          <g fill="#f2e3c9">
+            <ellipse cx="296" cy="356" rx="30" ry="13"/>
+            <circle cx="330" cy="330" r="20" fill="#c98a4b"/>
+            <ellipse cx="336" cy="336" rx="11" ry="7" fill="#f2e3c9"/>
+          </g>
+          <path d="M322,326 q5,3 10,0" stroke="#5a3a1e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <circle cx="348" cy="330" r="2.2" fill="#5a3a1e"/>
+          <g fill="#ffd98a" opacity="0.9">
+            <circle cx="272" cy="316" r="2"/><circle cx="252" cy="336" r="1.6"/>
+            <circle cx="352" cy="312" r="1.6"/><circle cx="284" cy="300" r="1.4"/>
+          </g>
+          <!-- fireflies -->
+          <g fill="#ffe9a8">
+            <circle class="firefly" cx="240" cy="330" r="2.4"/>
+            <circle class="firefly f2" cx="368" cy="348" r="2.2"/>
+            <circle class="firefly f3" cx="318" cy="296" r="2"/>
+          </g>
+        </g>
+
+        <!-- ring separators + selection highlight -->
+        <circle cx="300" cy="300" r="288" fill="none" stroke="#0c1226" stroke-width="3"/>
+        <circle cx="300" cy="300" r="196" fill="none" stroke="#0c1226" stroke-width="3"/>
+        <circle cx="300" cy="300" r="112" fill="none" stroke="#0c1226" stroke-width="3"/>
+        <circle id="sel-ring" cx="300" cy="300" r="288" fill="none" stroke="#ffd98a" stroke-width="2.5" stroke-dasharray="4 10" opacity="0.35"/>
+      </svg>
+
+      <!-- dimming veil -->
+      <div id="veil"></div>
+
+      <!-- breathing cue overlay -->
+      <div id="breath-overlay" class="hidden">
+        <div id="breath-circle"><span id="breath-text">breathe in&hellip;</span></div>
+        <p id="breath-count">breath 1 of 4</p>
+      </div>
+    </div>
+
+    <p id="status-line" class="status-line">Drag a ring &mdash; slowly. The scene will tell you when it is whole.</p>
+    <div class="ring-picker" role="group" aria-label="Choose a ring">
+      <button class="ring-btn selected" data-ring="0" type="button">Sky</button>
+      <button class="ring-btn" data-ring="1" type="button">Hills</button>
+      <button class="ring-btn" data-ring="2" type="button">Fox</button>
+    </div>
+  </section>
+
+  <!-- End screen -->
+  <section id="end-screen" class="screen hidden">
+    <div class="end-inner">
+      <div class="end-moon" aria-hidden="true">&#9790;</div>
+      <h2>Good night.</h2>
+      <p>The lanterns are out, the fox is asleep,<br>and so, soon, are you.</p>
+      <button id="again-btn" class="big-btn" type="button">Play again</button>
+    </div>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
