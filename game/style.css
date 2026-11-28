@@ -121,7 +121,7 @@ h2 {
 #scene { display: block; width: 100%; height: auto; touch-action: none; cursor: grab; user-select: none; }
 #scene:active { cursor: grabbing; }
 
-.ring { transition: filter 1.2s ease; transform-origin: 300px 300px; transform-box: view-box; will-change: transform; }
+.ring { transition: filter 1.2s ease; will-change: transform; }
 .ring.aligned { filter: drop-shadow(0 0 10px rgba(255, 217, 138, 0.75)); }
 .ring.selected-ring { filter: drop-shadow(0 0 6px rgba(255, 217, 138, 0.4)); }
 .ring.aligned.selected-ring { filter: drop-shadow(0 0 12px rgba(255, 217, 138, 0.85)); }
